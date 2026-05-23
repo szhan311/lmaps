@@ -1,0 +1,20 @@
+name: imagenet256-deblur-gauss
+prior: checkpoints/imagenet256.pt
+model:
+  _target_: inverse_problems.image_restore.GaussialBlur
+  sigma_noise: 0.05
+  intensity: 3
+  kernel_size: 61
+
+data:
+  _target_: training.dataset.ImageFolder
+  root: ./data/test-imagenet
+  resolution: 256
+  num_channels: 3
+  img_ext: JPEG
+  id_list: 0-99
+
+evaluator:
+  _target_: eval.Image
+
+exp_dir: exps/inference/imagenet256-deblur-gauss

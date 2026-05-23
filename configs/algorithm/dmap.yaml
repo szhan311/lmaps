@@ -1,0 +1,11 @@
+name: DMAP
+method:
+  _target_: algo.dmap.DMAP
+  diffusion_scheduler_config:
+    num_steps: 100
+    schedule: 'vp'
+    timestep: 'vp'
+    scaling: 'vp'
+  guidance_scale: 9.6
+  inner_steps: 2
+  sde: True

@@ -1,0 +1,22 @@
+name: LMAPS_svd
+method:
+  _target_: algo.lmaps_svd.LMAPS_svd
+  annealing_scheduler_config:
+    num_steps: 200
+    sigma_max: 100
+    sigma_min: 0.02
+    sigma_final: 0
+    schedule: 'linear'
+    timestep: 'poly-7'
+
+  diffusion_scheduler_config:
+    num_steps: 5
+    sigma_min: 0.01
+    sigma_final: 0
+    schedule: 'linear'
+    timestep: 'poly-7'
+
+
+  lmaps_config:
+    rho: 0.05
+    thre: 1

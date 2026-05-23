@@ -1,0 +1,49 @@
+# CUDA_VISIBLE_DEVICES=1 sh cmds/pr.sh
+
+# HYDRA_FULL_ERROR=1 python main.py \
+#     problem=ffhq256_pr \
+#     algorithm=lmaps \
+#     pretrain=ffhq256 \
+#     problem.data.id_list=0-99 \
+#     algorithm.method.annealing_scheduler_config.num_steps=200 \
+#     algorithm.method.diffusion_scheduler_config.num_steps=5 \
+#     algorithm.method.eta=1 \
+#     algorithm.method.gd_config.num_steps=100 \
+#     algorithm.method.gd_config.lr=0.1 \
+#     algorithm.method.gd_config.thre=0.2 \
+#     algorithm.method.gd_config.lr_decay_rate=1 \
+#     algorithm.method.gd_config.boot=0 \
+#     algorithm.method.gd_config.rho=10 \
+#     exp_name=n_0.05
+
+
+HYDRA_FULL_ERROR=1 python main.py \
+    problem=imagenet256_pr \
+    algorithm=lmaps \
+    pretrain=imagenet256 \
+    problem.data.id_list=0-99 \
+    algorithm.method.annealing_scheduler_config.num_steps=200 \
+    algorithm.method.diffusion_scheduler_config.num_steps=5 \
+    algorithm.method.gd_config.num_steps=100 \
+    algorithm.method.gd_config.lr=0.05 \
+    algorithm.method.gd_config.thre=0.25 \
+    algorithm.method.gd_config.lr_decay_rate=1 \
+    algorithm.method.gd_config.boot=0 \
+    algorithm.method.gd_config.rho=20 \
+    exp_name=n_0.05
+
+# HYDRA_FULL_ERROR=1 python main.py \
+#     problem=ffhq256_pr \
+#     algorithm=lmaps \
+#     pretrain=ffhq256 \
+#     problem.data.id_list=1-99 \
+#     problem.model.sigma_noise=0 \
+#     algorithm.method.annealing_scheduler_config.num_steps=100 \
+#     algorithm.method.diffusion_scheduler_config.num_steps=1 \
+#     algorithm.method.gd_config.num_steps=200 \
+#     algorithm.method.gd_config.lr=0.01 \
+#     algorithm.method.gd_config.thre=0 \
+#     algorithm.method.gd_config.lr_decay_rate=1 \
+#     algorithm.method.gd_config.boot=0 \
+#     algorithm.method.gd_config.rho=500 \
+#     exp_name=n_0

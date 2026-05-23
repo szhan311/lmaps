@@ -1,0 +1,20 @@
+name: ffhq256-inpaint-random-svd
+prior: checkpoints/ffhq256.pt
+model:
+  _target_: inverse_problems.image_restore_svd.Inpainting
+  sigma_noise: 0.05
+  resolution: 256
+  mask_type: random  # box / random
+  mask_prob_range: [0.7, 0.71]  # for random
+
+data:
+  _target_: training.dataset.ImageFolder
+  root: ./data/test-ffhq
+  resolution: 256
+  num_channels: 3
+  id_list: 0-99
+
+evaluator:
+  _target_: eval.Image
+
+exp_dir: exps/inference/ffhq256-inpaint-random-svd

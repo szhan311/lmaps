@@ -1,0 +1,18 @@
+name: ffhq256-jpeg
+prior: checkpoints/ffhq256.pt
+model:
+  _target_: inverse_problems.image_restore.JPEG
+  sigma_noise: 0.05
+  qf: 5
+
+data:
+  _target_: training.dataset.ImageFolder
+  root: ./data/test-ffhq
+  resolution: 256
+  num_channels: 3
+  id_list: 0-99
+
+evaluator:
+  _target_: eval.Image
+
+exp_dir: exps/inference/ffhq256-jpeg
