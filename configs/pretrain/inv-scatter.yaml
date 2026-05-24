@@ -1,6 +1,6 @@
 data:
   _target_: training.dataset.LMDBData
-  root: ../data/inv-scatter-train
+  root: ./data/inv-scatter-train
   resolution: 128
   mean: 0.5
   std: 0.25

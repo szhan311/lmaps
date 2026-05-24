@@ -1,6 +1,6 @@
 data:
   _target_: training.dataset.MultiCoilMRIData
-  root: /srv/tmp/zwu2/datasets/brain/train_sens_maps_espirit
+  root: ./data/fastmri_multicoil_brain_train_sens_maps_espirit
   image_size: [320, 320]
 
 model:

@@ -22,6 +22,8 @@ exps/
 cache/
 ```
 
+If data is stored outside the repository, keep `data/` as a relative symlink instead of committing machine-specific absolute paths.
+
 ## Run
 
 The default config is FFHQ256 super-resolution with LMAPS:
@@ -41,24 +43,29 @@ HYDRA_FULL_ERROR=1 python main.py \
   exp_name=n_0.05
 ```
 
-Experiment scripts are under `cmds/`, for example:
+LMAPS experiment presets are consolidated in `scripts/run_lmaps.py`:
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 bash cmds/sr.sh
-CUDA_VISIBLE_DEVICES=0 bash cmds/inpaint-box.sh
-CUDA_VISIBLE_DEVICES=0 bash cmds/deblur-gauss.sh
-CUDA_VISIBLE_DEVICES=0 bash cmds/quant.sh
+python scripts/run_lmaps.py --list
+python scripts/run_lmaps.py sr --dataset ffhq --gpu 0
+python scripts/run_lmaps.py inpaint-box --dataset all --gpu 0
+python scripts/run_lmaps.py quant --dataset all --gpu 0
 ```
 
 For the SVD version on supported linear image operators:
 
 ```bash
-HYDRA_FULL_ERROR=1 python sample_batch.py \
-  problem=ffhq256_sr_svd \
-  algorithm=lmaps_svd \
-  pretrain=ffhq256 \
-  problem.data.id_list=0-99 \
-  exp_name=n_0.05
+python scripts/run_lmaps.py sr-svd --dataset ffhq --rho 0.05 --gpu 0
+python scripts/run_lmaps.py sr-svd --dataset ffhq --rho sweep --gpu 0
+```
+
+Scientific inverse-problem presets are also available:
+
+```bash
+python scripts/run_lmaps.py mri --acceleration 4 --measurement raw --gpu 0
+python scripts/run_lmaps.py black-hole --obs-ratio 0.03 --gpu 0
+python scripts/run_lmaps.py lis --num-rec 360 --gpu 0
+python scripts/run_lmaps.py fwi --gpu 0
 ```
 
 ## Main Files
@@ -69,6 +76,7 @@ HYDRA_FULL_ERROR=1 python sample_batch.py \
 - `configs/algorithm/lmaps_svd.yaml`: default SVD-LMAPS config.
 - `configs/problem/`: inverse-problem configs.
 - `configs/pretrain/`: pretrained prior configs.
+- `scripts/run_lmaps.py`: consolidated experiment preset runner.
 - `scripts/report_fid.py`: FID reporting for saved image reconstructions.
 
 ## Outputs

@@ -10,6 +10,7 @@ data
 figs
 *.ipynb
 cache
+.cache
 *.pt
 *.pth
 *.ckpt

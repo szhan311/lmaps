@@ -2,7 +2,6 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the LMAPS paper and the InverseBench benchmark when using inherited benchmark assets."
 title: "LMAPS: Local MAP Sampling"
 type: software
-repository-code: "https://github.com/szhan311/lmaps"
 license: MIT
 authors:
   - family-names: Zhang

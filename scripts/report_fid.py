@@ -16,8 +16,8 @@ RECON_PATTERN = re.compile(r"^recon_(\d+)\.png$")
 REF_EXTENSIONS = (".png", ".PNG", ".jpg", ".JPG", ".jpeg", ".JPEG")
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REF_ROOTS = {
-    "ffhq": [Path("/data/test-ffhq"), REPO_ROOT / "data" / "test-ffhq"],
-    "imagenet": [Path("/data/test-imagenet"), REPO_ROOT / "data" / "test-imagenet"],
+    "ffhq": [Path("data/test-ffhq")],
+    "imagenet": [Path("data/test-imagenet")],
 }
 
 
@@ -97,19 +97,36 @@ def infer_dataset(exp_dir: Path) -> str:
 
 def resolve_ref_root(dataset: str, ref_root: Path | None) -> Path:
     if ref_root is not None:
-        ref_root = ref_root.expanduser().resolve()
-        if not ref_root.is_dir():
-            raise FileNotFoundError(f"Reference folder not found: {ref_root}")
-        return ref_root
+        ref_root = ref_root.expanduser()
+        ref_path = resolve_repo_path(ref_root)
+        if not ref_path.is_dir():
+            raise FileNotFoundError(f"Reference folder not found: {display_path(ref_root)}")
+        return ref_path
 
     for candidate in DEFAULT_REF_ROOTS[dataset]:
-        if candidate.is_dir():
-            return candidate.resolve()
+        ref_path = resolve_repo_path(candidate)
+        if ref_path.is_dir():
+            return ref_path
 
     candidates = ", ".join(str(path) for path in DEFAULT_REF_ROOTS[dataset])
     raise FileNotFoundError(
         f"Could not find a reference folder for dataset '{dataset}'. Tried: {candidates}"
     )
+
+
+def resolve_repo_path(path: Path) -> Path:
+    if path.is_absolute():
+        return path
+    return REPO_ROOT / path
+
+
+def display_path(path: Path) -> str:
+    if not path.is_absolute():
+        return path.as_posix()
+    try:
+        return path.resolve().relative_to(REPO_ROOT.resolve()).as_posix()
+    except ValueError:
+        return path.name
 
 
 def resolve_device(device: str | None) -> str:
@@ -134,7 +151,7 @@ def collect_recon_paths(img_dir: Path) -> dict[int, Path]:
         if match is None:
             continue
         sample_id = int(match.group(1))
-        recon_paths[sample_id] = path.resolve()
+        recon_paths[sample_id] = path
     return recon_paths
 
 
@@ -221,11 +238,11 @@ def write_report(report_path: Path, lines: list[str]):
 
 def main():
     args = parse_args()
-    exp_dir = args.exp_dir.expanduser().resolve()
+    exp_dir = args.exp_dir.expanduser()
     dataset = infer_dataset(exp_dir) if args.dataset == "auto" else args.dataset
     ref_root = resolve_ref_root(dataset, args.ref_root)
     device = resolve_device(args.device)
-    output_path = args.output.expanduser().resolve() if args.output else exp_dir / "fid.txt"
+    output_path = args.output.expanduser() if args.output else exp_dir / "fid.txt"
 
     real_loader, fake_loader = build_loaders(
         exp_dir=exp_dir,
@@ -241,9 +258,9 @@ def main():
 
     fid_value = fid.item() if isinstance(fid, torch.Tensor) else float(fid)
     report_lines = [
-        f"exp_dir: {exp_dir}",
+        f"exp_dir: {display_path(exp_dir)}",
         f"dataset: {dataset}",
-        f"ref_root: {ref_root}",
+        f"ref_root: {display_path(ref_root)}",
         f"num_samples: {args.num_samples}",
         f"batch_size: {args.batch_size}",
         f"device: {device}",
@@ -252,7 +269,7 @@ def main():
 
     print("\n".join(report_lines))
     write_report(output_path, report_lines)
-    print(f"saved_report: {output_path}")
+    print(f"saved_report: {display_path(output_path)}")
 
 
 if __name__ == "__main__":

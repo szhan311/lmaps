@@ -9,15 +9,15 @@
   - [Data for Navier-Stokes equation](#data-for-navier-stokes-equation)
   - [Acknowledgement](#acknowledgement)
 
-This card documents the datasets used by the LMAPS experiments. The scientific inverse-problem datasets and several evaluator conventions are inherited from InverseBench. The corresponding scientific data can be downloaded from [CaltechData](https://data.caltech.edu/records/jfdr4-6ws87?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjdiNDk4OGU3LWQ0NTgtNGYwNy04NDc4LWE5YWE3OWIzOTU0MSIsImRhdGEiOnt9LCJyYW5kb20iOiJlYTk1ZjU0YTdmZjcwZTQ1OTYzZTNiZTRkNTBhYmJmMiJ9.NFEYlpOyrepCIFkR6EBrVaQcGGfVam5gileyMjbnrjBCZFemXLsGyGY-qlxlPf9tGE_L1qH3lCpUJz_RTeOfiQ).
+This card documents the datasets used by the LMAPS experiments. The scientific inverse-problem datasets and several evaluator conventions are inherited from InverseBench. The corresponding scientific data can be downloaded from the public CaltechData record for InverseBench.
 
 ## Data for natural image restoration
 
 LMAPS image restoration experiments use FFHQ256 and ImageNet256 problem configs in `configs/problem/`. The supported tasks include super-resolution, Gaussian and motion deblurring, nonlinear deblurring, inpainting with box or random masks, phase retrieval, HDR reconstruction, JPEG restoration, and quantization.
 
-The repository expects local image datasets and pretrained diffusion priors under the paths configured in `configs/problem/*.yaml` and `configs/pretrain/*.yaml`. The command scripts in `cmds/` typically evaluate sample IDs `0-99` for FFHQ256/ImageNet256 restoration tasks.
+The repository expects local image datasets and pretrained diffusion priors under the paths configured in `configs/problem/*.yaml` and `configs/pretrain/*.yaml`. The consolidated runner `scripts/run_lmaps.py` typically evaluates sample IDs `0-99` for FFHQ256/ImageNet256 restoration tasks.
 
-FID reporting for saved reconstructions is provided by `scripts/report_fid.py`; it uses local reference roots such as `/data/test-ffhq`, `/data/test-imagenet`, `data/test-ffhq`, or `data/test-imagenet` unless `--ref-root` is provided.
+FID reporting for saved reconstructions is provided by `scripts/report_fid.py`; it uses local reference roots such as `data/test-ffhq` or `data/test-imagenet` unless `--ref-root` is provided.
 
 ## Data for linear inverse scattering
 - Generated using the online simulator [CytoPacq](https://cbia.fi.muni.cz/simulator/index.php)[1]. 

@@ -1,5 +1,5 @@
 name: multi-coil-mri
-prior: /srv/tmp/zwu2/sipbench/exps/pretrain/EDM-MRI-BRAIN-MVUE/ckpts/ckpt_50000.pt
+prior: ./checkpoints/MRI-brain.pt
 model:
   _target_: inverse_problems.multi_coil_mri.MultiCoilMRI
   sigma_noise: 0.0
@@ -10,7 +10,7 @@ model:
 
 data:
   _target_: training.dataset.MultiCoilMRIData
-  root: /srv/tmp/zwu2/datasets/brain/train_sens_maps_espirit
+  root: ./data/fastmri_multicoil_brain_train_sens_maps_espirit
   image_size: [320, 320]
   id_list: null
   simulated_kspace: false

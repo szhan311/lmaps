@@ -34,6 +34,6 @@ command:
   - algorithm=reddiff                                # Set the algorithm config
   - pretrain=fwi                          # Set the pre-trained model config
   - wandb=True
-  - problem.data.root="../data/fwi-val"   # Path to the validation dataset
+  - problem.data.root="./data/fwi-val"   # Path to the validation dataset
   - problem.data.id_list="0"                    # String that indicates the indices of data to use. "0-2" includes 0, 1, and 2. "0,3-4" includes 0, 3, and 4.
   - ${args_no_hyphens}

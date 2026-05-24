@@ -33,4 +33,4 @@ RUN /bin/bash -c "source $HOME/miniconda3/bin/activate && conda init bash && \
 RUN echo 'source $HOME/miniconda3/bin/activate' >> ~/.bashrc && \
     echo 'conda activate ibench' >> ~/.bashrc
 
-ENV PATH="$PATH:/home/user/.local/bin"
+ENV PATH="$PATH:$HOME/.local/bin"

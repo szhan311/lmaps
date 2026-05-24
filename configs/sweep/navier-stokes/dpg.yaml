@@ -25,7 +25,7 @@ command:
   - ${program}
   - problem=navier-stokes                          # Set the problem config
   - problem.model.adaptive=False                    # Set the solver's adaptive time stepping to False to avoid too small time steps
-  - problem.data.root="../data/navier-stokes-val/Re200.0-t5.0"   # Path to the validation dataset
+  - problem.data.root="./data/navier-stokes-val/Re200.0-t5.0"   # Path to the validation dataset
   - algorithm=dpg                                 # Set the algorithm config
   - pretrain=navier-stokes                          # Set the pre-trained model config
   - wandb=True

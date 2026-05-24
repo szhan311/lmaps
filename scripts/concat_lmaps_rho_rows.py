@@ -5,9 +5,9 @@ import argparse
 import os
 from pathlib import Path
 
-os.environ.setdefault("MPLCONFIGDIR", "/tmp/mplconfig")
-os.environ.setdefault("XDG_CACHE_HOME", "/tmp")
-Path("/tmp/mplconfig").mkdir(parents=True, exist_ok=True)
+os.environ.setdefault("MPLCONFIGDIR", ".cache/mplconfig")
+os.environ.setdefault("XDG_CACHE_HOME", ".cache")
+Path(os.environ["MPLCONFIGDIR"]).mkdir(parents=True, exist_ok=True)
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
